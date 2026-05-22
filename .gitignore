@@ -1,0 +1,11 @@
+# 构建产物
+*.zip
+node_modules/
+
+# IDE
+.vscode/
+.idea/
+
+# 系统
+.DS_Store
+Thumbs.db

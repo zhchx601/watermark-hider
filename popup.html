@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Watermark Hider</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup">
+    <h1 class="title">Watermark Hider</h1>
+
+    <div class="section">
+      <div class="site-row">
+        <span class="site-label">当前网站</span>
+        <span class="site-url" id="siteUrl">—</span>
+      </div>
+      <label class="toggle-row">
+        <span>在此网站启用</span>
+        <input type="checkbox" id="siteToggle" checked>
+      </label>
+    </div>
+
+    <div class="section">
+      <label class="input-label" for="keywords">
+        匹配关键词（class / id）
+        <span class="hint">逗号分隔，大小写不敏感</span>
+      </label>
+      <input type="text" id="keywords" placeholder="watermark, water-mark" spellcheck="false">
+    </div>
+
+    <div class="section">
+      <label class="input-label" for="textContent">
+        水印文本内容
+        <span class="hint">逗号分隔，如：机密, 内部文件</span>
+      </label>
+      <input type="text" id="textContent" placeholder="可选，匹配元素中的文本" spellcheck="false">
+      <label class="toggle-row sub-toggle">
+        <span>精确匹配文本</span>
+        <input type="checkbox" id="exactMatch">
+      </label>
+      <label class="toggle-row sub-toggle">
+        <span>检测背景图水印</span>
+        <span class="hint">识别全屏重复背景图水印</span>
+        <input type="checkbox" id="bgWatermark">
+      </label>
+    </div>
+
+    <button id="saveBtn" class="btn-primary">保存设置</button>
+    <div id="saveToast" class="toast">已保存</div>
+
+    <div class="section whitelist-section">
+      <h2 class="section-title">已禁用的网站</h2>
+      <div id="whitelist" class="whitelist"></div>
+      <p class="empty-hint" id="emptyHint">暂无</p>
+    </div>
+
+    <footer class="footer">
+      <div class="slogan">唯識·直死の魔眼</div>
+      <div class="credit">Created with ❤️</div>
+    </footer>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
